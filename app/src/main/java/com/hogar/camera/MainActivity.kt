@@ -39,20 +39,26 @@ class MainActivity : Activity() {
     }
 
     private fun makeRoot(title: String) {
+        val scroll = ScrollView(this).apply {
+            setBackgroundColor(Color.rgb(9, 17, 25))
+            isFillViewport = true
+        }
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(20, 18, 20, 18)
-            setBackgroundColor(Color.rgb(246, 248, 247))
+            setPadding(20, 22, 20, 28)
+            setBackgroundColor(Color.rgb(9, 17, 25))
         }
         val heading = TextView(this).apply {
-            text = title
-            textSize = 26f
-            setTextColor(Color.rgb(18, 61, 48))
-            gravity = Gravity.CENTER
-            setPadding(0, 10, 0, 18)
+            text = "⌂  $title"
+            textSize = 25f
+            setTextColor(Color.rgb(66, 220, 174))
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 8, 0, 18)
         }
         root.addView(heading)
-        setContentView(root)
+        scroll.addView(root)
+        setContentView(scroll)
     }
 
     private fun showLogin() {
@@ -130,7 +136,7 @@ class MainActivity : Activity() {
         r4.addView(ptzButton("ZOOM −") { move(0f, 0f, -0.5f) })
         pad.addView(r4)
         root.addView(pad)
-        status = TextView(this).apply { text = "Estado: sin conectar"; textSize = 14f; setPadding(0, 14, 0, 8) }
+        status = TextView(this).apply { text = "Estado: sin conectar"; textSize = 13f; setTextColor(Color.rgb(66, 220, 174)); setPadding(0, 14, 0, 8) }
         root.addView(status)
         addButton("CERRAR SESIÓN") { player?.release(); player = null; showLogin() }
     }
@@ -140,28 +146,52 @@ class MainActivity : Activity() {
             hint = label
             setText(value)
             textSize = 15f
+            setTextColor(Color.rgb(242, 247, 248))
+            setHintTextColor(Color.rgb(151, 170, 180))
+            setPadding(16, 12, 16, 12)
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.rgb(19, 31, 42))
+                cornerRadius = 18f
+                setStroke(1, Color.rgb(42, 62, 72))
+            }
             inputType = if (password) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                         else InputType.TYPE_CLASS_TEXT
             setSingleLine(true)
         }
-        root.addView(box)
+        root.addView(box, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 6; bottomMargin = 6 })
         return box
     }
 
     private fun addText(value: String) {
         root.addView(TextView(this).apply {
-            text = value; textSize = 14f; setTextColor(Color.DKGRAY); setPadding(2, 8, 2, 8)
+            text = value; textSize = 13f; setTextColor(Color.rgb(151, 170, 180)); setPadding(2, 10, 2, 10)
         })
     }
 
     private fun addButton(label: String, action: () -> Unit) {
-        root.addView(Button(this).apply { text = label; setOnClickListener { action() } })
+        root.addView(TextView(this).apply {
+            text = label
+            textSize = 12f
+            gravity = Gravity.CENTER
+            setTextColor(Color.rgb(9, 17, 25))
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setPadding(14, 15, 14, 15)
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.rgb(66, 220, 174)); cornerRadius = 16f
+            }
+            setOnClickListener { action() }
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 8; bottomMargin = 8 })
     }
 
     private fun ptzButton(label: String, action: () -> Unit): Button =
         Button(this).apply {
             text = label
             minWidth = 72
+            setTextColor(Color.rgb(242, 247, 248))
+            textSize = 16f
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.rgb(25, 41, 52)); cornerRadius = 14f
+            }
             setOnClickListener { action() }
         }
 

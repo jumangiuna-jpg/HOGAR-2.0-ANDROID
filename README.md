@@ -1,32 +1,30 @@
-# HOGAR — proyecto Android
+# HOGAR 2.0 — Android
 
-Proyecto Android nativo para conectarse a una cámara IP compatible con ONVIF/PTZ y reproducir una URL RTSP.
+Proyecto Android nativo para una cámara IP. Esta entrega remodela la interfaz de inicio y la pantalla de conexión/cámara, conservando la base existente de ONVIF/PTZ y reproducción RTSP.
 
-## Contenido
-- Inicio local con usuario `@familia` y contraseña creada en el primer acceso.
-- Configuración de IP/host, puerto ONVIF y credenciales de la cámara.
-- Consulta ONVIF `GetProfiles`.
-- Controles PTZ: arriba, abajo, izquierda, derecha, detener y zoom.
-- Reproductor RTSP basado en AndroidX Media3.
-- GitHub Actions para generar un APK de depuración.
+## Interfaz remodelada
+- Panel oscuro con acentos verde menta.
+- Estado visual del modo de vigilancia.
+- Tarjeta de cámara V380 y acceso a la vista de conexión.
+- Panel independiente de controles PTZ.
+- Secciones de alertas y grabaciones.
+- Pantalla de conexión con campos y botones adaptados al nuevo diseño.
 
-## Compilar en GitHub
-1. Descomprime este ZIP.
-2. Sube el contenido de la carpeta `HOGAR_Android_CORREGIDO` al nivel raíz del repositorio (no subas el ZIP dentro del repositorio).
-3. Confirma los cambios en la rama `main`.
-4. Abre **Actions** → **Build HOGAR APK**.
-5. Espera a que el trabajo termine en verde.
-6. Abre la ejecución y descarga el artefacto **HOGAR-apk**.
+## Funciones que siguen dependiendo de la cámara
+- Conexión ONVIF y consulta de perfiles.
+- Movimiento PTZ y zoom.
+- Reproducción RTSP con la URL real de la cámara.
 
-## Configuración
-- El teléfono y la cámara normalmente deben estar conectados a la misma red Wi-Fi.
-- Introduce la dirección IP, puerto, usuario y contraseña ONVIF reales de la cámara.
-- La URL RTSP depende del fabricante y del modelo.
-- Los endpoints `/onvif/media_service` y `/onvif/ptz_service` son rutas comunes, pero no universales.
-- La compatibilidad de ONVIF/PTZ depende del firmware y de los servicios habilitados en la cámara.
+## Pendiente de integrar y probar
+El interruptor de vigilancia actual solo guarda el estado visual local; no activa por sí mismo un sensor físico. La detección de movimiento, notificaciones automáticas, grabación por evento e historial real todavía no están implementados. La compatibilidad de ONVIF/PTZ y RTSP debe probarse con el modelo y firmware concretos de la V380.
 
-## Requisitos
-- JDK 17, Gradle 8.9 y Android SDK con plataforma 35.
+## Red
+El teléfono y la cámara deben estar normalmente en la misma red Wi-Fi. `192.168.123.1` es la dirección del router indicada durante la configuración, no debe introducirse como IP de la cámara salvo que la cámara tenga realmente esa dirección. Hay que consultar la IP asignada a la cámara.
 
-## Seguridad y límites
-La contraseña de acceso local se guarda en preferencias privadas de la aplicación; esta pantalla no sustituye la seguridad del dispositivo. No publiques credenciales de la cámara ni contraseñas en el repositorio. La comunicación HTTP sin TLS está habilitada para permitir cámaras locales que exponen ONVIF por HTTP. Esta versión aún debe probarse con el modelo real de cámara; no se afirma que ONVIF/PTZ funcione con todos los fabricantes.
+## Compilación
+Requisitos: Android SDK con plataforma 35, JDK compatible con Android Gradle Plugin y Gradle compatible con la versión del plugin declarada en `build.gradle`.
+
+No se incluye una APK compilada en esta entrega. Primero hay que configurar la ruta del Android SDK en Termux o compilar mediante GitHub Actions.
+
+## Seguridad
+No publiques credenciales de la cámara ni contraseñas personales. La contraseña de acceso local se guarda en preferencias privadas de la aplicación.
